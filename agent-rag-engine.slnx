@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Agent.Engine.Api/Agent.Engine.Api.csproj" />
+  <Project Path="Agent.Engine.Application/Agent.Engine.Application.csproj" />
+  <Project Path="Agent.Engine.Domain.Test/Agent.Engine.Domain.Test.csproj" />
+  <Project Path="Agent.Engine.Domain/Agent.Engine.Domain.csproj" />
+  <Project Path="Agent.Engine.Infrastructure/Agent.Engine.Infrastructure.csproj" />
+</Solution>

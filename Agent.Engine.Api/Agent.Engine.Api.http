@@ -1,0 +1,23 @@
+@Agent.Engine.Api_HostAddress = http://localhost:5041
+@sessionId = PEGA-AQUI-EL-SESSION-ID
+
+### 1. Primer mensaje (crea la sesión automáticamente)
+POST {{Agent.Engine.Api_HostAddress}}/api/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "message": "Hola, me llamo Camilo y estoy probando mi chat en .NET."
+}
+
+### 2. Segundo mensaje (reutiliza el sessionId del primer event: session)
+POST {{Agent.Engine.Api_HostAddress}}/api/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "sessionId": "{{sessionId}}",
+  "message": "¿Cómo me llamo?"
+}
+
+###
