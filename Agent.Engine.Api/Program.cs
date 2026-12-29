@@ -13,6 +13,9 @@ builder.Services.AddOpenApi();
 //Configuracion de CORSS
 builder.Services.AddCorssConfiguration(builder.Configuration);
 
+//Configuracion de Autenticacion JWT
+builder.Services.AddJwtAuthentication(builder.Configuration);
+
 // Registrar capas de Application e Infrastructure
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -28,6 +31,7 @@ app.UseCors(
 );
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 

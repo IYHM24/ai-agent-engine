@@ -3,7 +3,10 @@ using Agent.Engine.Application.Ports;
 using Agent.Engine.Domain.Repositories;
 using Agent.Engine.Infrastructure.AI;
 using Agent.Engine.Infrastructure.Extensions.Options;
+using Agent.Engine.Infrastructure.Persistence.Context;
 using Agent.Engine.Infrastructure.Persistence.Repositories;
+using Agent.Engine.Infrastructure.Security;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,6 +31,16 @@ public static class InfrastructureServiceExtensions
             Get<AgentAiOptions>() ?? throw new InvalidOperationException(
                 $"No se pudo cargar la configuración de {AgentAiOptions.SectionName}."
             );
+
+        //Servicio de hashing de contraseñas - Nativo de Identity
+        services.AddSingleton<IPasswordHasher, IdentityPasswordHasher>();
+
+        //Servicios de base de datos
+        services.AddDbContext<AppDbContext>(options =>
+                options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
+
+        //Repositorios de base de datos
+        services.AddScoped<IUserRepository, EfUserRepository>();
 
         // Servicios de Infraestructura
         services

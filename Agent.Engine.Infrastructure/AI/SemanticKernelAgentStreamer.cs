@@ -2,7 +2,7 @@
 using System.Runtime.CompilerServices;
 using Agent.Engine.Application.Ports;
 using Agent.Engine.Domain.Entities.Sessions;
-using Agent.Engine.Domain.Enums;
+using Agent.Engine.Domain.Enums.Roles;
 using Microsoft.SemanticKernel.ChatCompletion;
 
 namespace Agent.Engine.Infrastructure.AI;

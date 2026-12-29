@@ -1,7 +1,7 @@
 ﻿// Agent.Engine.Application/Extensions/ApplicationServiceExtensions.cs
-using Agent.Engine.Application.UseCases.Chat.SendMessage;
-using Microsoft.Extensions.DependencyInjection;
 using Agent.Engine.Application.Options;
+using Agent.Engine.Infrastructure.Extensions.Registration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Agent.Engine.Application.Extensions;
 
@@ -14,9 +14,12 @@ public static class ApplicationServiceExtensions
             .BindConfiguration(AgentChatOptions.SectionName)
             .ValidateOnStart();
 
-        services.AddScoped<ChatStreamHandler>();
+        // Use cases - Chat
+        services.AddChatUseCases();
 
-        // Aquí irán tus futuros Use Cases / Event Handlers
+        // Use cases - Usuarios 
+        services.AddAuthUseCases();
+
         return services;
     }
 }

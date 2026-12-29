@@ -2,6 +2,7 @@
 using System.Text.Json;
 using Agent.Engine.Api.Contracts.Chat;
 using Agent.Engine.Application.UseCases.Chat.SendMessage;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Agent.Engine.Api.Controllers;
@@ -10,6 +11,7 @@ namespace Agent.Engine.Api.Controllers;
 /// Controlador Chat Agente
 /// </summary>
 /// <param name="handler"></param>
+[Authorize]
 [ApiController]
 [Route("api/chat")]
 public sealed class ChatController(ChatStreamHandler handler) : ControllerBase

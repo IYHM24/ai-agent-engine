@@ -1,4 +1,5 @@
 ﻿// Agent.Engine.Domain/Entities/Sessions/Message.cs
+using Agent.Engine.Domain.Enums.Roles;
 using Agent.Engine.Domain.Enums;
 using Agent.Engine.Domain.Exceptions;
 using Agent.Engine.Domain.ValueObjects.Ids;
