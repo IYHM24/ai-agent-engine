@@ -2,6 +2,7 @@
 using Agent.Engine.Application.Ports;
 using Agent.Engine.Domain.Repositories;
 using Agent.Engine.Infrastructure.AI;
+using Agent.Engine.Infrastructure.Extensions.Options;
 using Agent.Engine.Infrastructure.Persistence.Repositories;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,14 +15,30 @@ public static class InfrastructureServiceExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // Reutiliza tu extensión actual sin tocarla
-        services.AddOllamaSemanticKernel(configuration);
 
-        // IA / Streaming
-        services.AddScoped<IAgentStreamer, SemanticKernelAgentStreamer>();
+        //Options
+        services
+            .AddOptions<AgentAiOptions>()
+            .BindConfiguration(AgentAiOptions.SectionName)
+            .ValidateOnStart();
 
-        // Persistencia (Singleton mientras sea en memoria)
-        services.AddSingleton<IUserSessionRepository, InMemoryUserSessionRepository>();
+        //Options - Nivel Kernel
+        var agentAiOptions = configuration.
+            GetSection(AgentAiOptions.SectionName).
+            Get<AgentAiOptions>() ?? throw new InvalidOperationException(
+                $"No se pudo cargar la configuración de {AgentAiOptions.SectionName}."
+            );
+
+        // Servicios de Infraestructura
+        services
+            // Reutiliza tu extensión actual sin tocarla
+            .AddOllamaSemanticKernel(agentAiOptions)
+
+            // IA / Streaming
+            .AddScoped<IAgentStreamer, SemanticKernelAgentStreamer>()
+
+            // Persistencia (Singleton mientras sea en memoria)
+            .AddSingleton<IUserSessionRepository, InMemoryUserSessionRepository>();
 
         return services;
     }

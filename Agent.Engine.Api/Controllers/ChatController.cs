@@ -6,17 +6,31 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Agent.Engine.Api.Controllers;
 
+/// <summary>
+/// Controlador Chat Agente
+/// </summary>
+/// <param name="handler"></param>
 [ApiController]
 [Route("api/chat")]
 public sealed class ChatController(ChatStreamHandler handler) : ControllerBase
 {
+    /// <summary>
+    /// Opciones de configuracion JSON
+    /// </summary>
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
+    /// <summary>
+    /// Endpoint de chat streaming
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="ct"></param>
+    /// <returns></returns>
     [HttpPost("stream")]
     public async Task Stream(
         [FromBody] ChatMessageRequest request,
         CancellationToken ct)
     {
+
         var command = new ChatStreamCommand(
             request.SessionId,
             request.Message,

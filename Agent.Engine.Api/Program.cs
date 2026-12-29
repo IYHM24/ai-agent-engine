@@ -13,30 +13,14 @@ builder.Services.AddOpenApi();
 //Configuracion de CORSS
 builder.Services.AddCorssConfiguration(builder.Configuration);
 
-// Registrar capas de Application e Infrastructure (incluye Semantic Kernel + Ollama)
+// Registrar capas de Application e Infrastructure
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
 //Configurar Scalar para entorno de desarrollo
-if (app.Environment.IsDevelopment())
-{
-    // Genera el documento JSON de la API en /openapi/v1.json
-    app.MapOpenApi();
-
-    // Expone la interfaz gráfica de Scalar
-    app.MapScalarApiReference(options =>
-    {
-        options
-            .WithTitle(
-                (builder.Configuration["AppProperties:Name"] ?? "App") 
-                + " - Documentation"
-            )
-            .WithTheme(ScalarTheme.Purple) // Temas: Purple, Mars, DeepSpace, BluePlanet, Satyr, etc.
-            .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
-    });
-}
+app.UseScalarDocumentation();
 
 //Activacion politica de corss
 app.UseCors(

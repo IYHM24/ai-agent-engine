@@ -6,8 +6,17 @@ public enum PolicyCorssList
    WhiteList = 1
 }
 
+
+
+/// <summary>
+/// Extension dedicada a la configuracion de CORSS
+/// </summary>
 public static class CorssExtension
 {
+    private static string[] white_list_corss = { 
+        "http://localhost:5173" 
+    };
+
     public static IServiceCollection AddCorssConfiguration(
         this IServiceCollection services,
         IConfiguration configuration
@@ -22,7 +31,7 @@ public static class CorssExtension
                 policy =>
                 {
                     policy.WithOrigins(
-                        "http://localhost:5173"
+                       white_list_corss
                     ).AllowAnyHeader()
                      .AllowAnyMethod()
                      .AllowCredentials();

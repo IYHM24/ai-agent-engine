@@ -1,6 +1,9 @@
 ﻿// Agent.Engine.Domain/Enums/DocumentStatus.cs
 namespace Agent.Engine.Domain.Enums;
 
+/// <summary>
+/// Roles en la conversacion 
+/// </summary>
 public enum MessageRole
 {
     User,

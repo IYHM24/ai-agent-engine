@@ -5,14 +5,28 @@ using Agent.Engine.Domain.ValueObjects.Ids;
 
 namespace Agent.Engine.Domain.Entities.Sessions;
 
+/// <summary>
+/// Entidad Mensaje
+/// </summary>
 public sealed class Message
 {
+    //
+    // Propiedades
+    //
     public MessageId Id { get; }
     public MessageRole Role { get; }
     public string Content { get; }
     public MessageStatus Status { get; }
     public DateTimeOffset CreatedAt { get; }
 
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <param name="id"></param>
+    /// <param name="role"></param>
+    /// <param name="content"></param>
+    /// <param name="status"></param>
+    /// <param name="createdAt"></param>
     private Message(
         MessageId id,
         MessageRole role,
@@ -27,6 +41,13 @@ public sealed class Message
         CreatedAt = createdAt;
     }
 
+    /// <summary>
+    /// Crear mensaje para el usuario
+    /// </summary>
+    /// <param name="content"></param>
+    /// <param name="createdAt"></param>
+    /// <returns></returns>
+    /// <exception cref="DomainException"></exception>
     internal static Message CreateUser(string content, DateTimeOffset createdAt)
     {
         if (string.IsNullOrWhiteSpace(content))
@@ -40,6 +61,14 @@ public sealed class Message
             createdAt);
     }
 
+    /// <summary>
+    /// Crear el mensaje para el asistente
+    /// </summary>
+    /// <param name="content"></param>
+    /// <param name="status"></param>
+    /// <param name="createdAt"></param>
+    /// <returns></returns>
+    /// <exception cref="DomainException"></exception>
     internal static Message CreateAssistant(
         string content,
         MessageStatus status,

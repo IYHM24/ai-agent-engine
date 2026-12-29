@@ -4,6 +4,9 @@ using Agent.Engine.Domain.ValueObjects.Ids;
 
 namespace Agent.Engine.Domain.Repositories;
 
+/// <summary>
+/// Repositorio de sesion
+/// </summary>
 public interface IUserSessionRepository
 {
     Task<UserSession?> GetByIdAsync(SessionId id, CancellationToken ct = default);

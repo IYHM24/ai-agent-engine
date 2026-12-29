@@ -1,4 +1,5 @@
 ﻿// Agent.Engine.Infrastructure/Extensions/SemanticKernelExtensions.cs
+using Agent.Engine.Infrastructure.Extensions.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.SemanticKernel;
@@ -7,12 +8,18 @@ namespace Agent.Engine.Infrastructure.Extensions;
 
 public static class SemanticKernelExtensions
 {
+    /// <summary>
+    /// Configuracion Ollama Semantic Kernel
+    /// </summary>
+    /// <param name="services"></param>
+    /// <param name="configuration"></param>
+    /// <returns></returns>
     public static IServiceCollection AddOllamaSemanticKernel(
         this IServiceCollection services,
-        IConfiguration configuration)
+        AgentAiOptions agentAiOptions)
     {
-        var modelId = configuration["Ollama:ModelId"] ?? "qwen2.5:7b";
-        var endpoint = configuration["Ollama:Endpoint"] ?? "http://localhost:11434";
+        var modelId = agentAiOptions.ModelId ?? "qwen2.5:7b";
+        var endpoint = agentAiOptions.Endpoint ?? "http://localhost:11434";
 
         var kernelBuilder = services.AddKernel();
 

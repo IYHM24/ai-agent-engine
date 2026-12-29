@@ -4,6 +4,9 @@ using System.Text;
 
 namespace Agent.Engine.Domain.Enums;
 
+/// <summary>
+/// Estados de los mensajes
+/// </summary>
 public enum MessageStatus
 {
     Completed,
