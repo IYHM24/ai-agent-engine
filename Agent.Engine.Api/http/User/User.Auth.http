@@ -1,0 +1,19 @@
+﻿### 1. Registro de un nuevo usuario
+POST {{Agent.Engine.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+Accept: application/json
+{
+  "email": "test@example.com",
+  "fullName": "Test_User",
+  "password": "password123"
+}
+
+### 2. Realizar login para obtener el token de autenticación
+POST {{Agent.Engine.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}

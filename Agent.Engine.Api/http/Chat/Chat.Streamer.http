@@ -1,9 +1,9 @@
-@Agent.Engine.Api_HostAddress = http://localhost:5041
-@sessionId = PEGA-AQUI-EL-SESSION-ID
+@sessionId = c826be35-63f3-4960-8527-69b66eb7f749
 
 ### 1. Primer mensaje (crea la sesión automáticamente)
 POST {{Agent.Engine.Api_HostAddress}}/api/chat/stream
 Content-Type: application/json
+Authorization: Bearer {{Agent.Engine.Api_TemporalToken}}
 Accept: text/event-stream
 
 {
@@ -13,6 +13,7 @@ Accept: text/event-stream
 ### 2. Segundo mensaje (reutiliza el sessionId del primer event: session)
 POST {{Agent.Engine.Api_HostAddress}}/api/chat/stream
 Content-Type: application/json
+Authorization: Bearer {{Agent.Engine.Api_TemporalToken}}
 Accept: text/event-stream
 
 {
@@ -20,4 +21,3 @@ Accept: text/event-stream
   "message": "¿Cómo me llamo?"
 }
 
-###

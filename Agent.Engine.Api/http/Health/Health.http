@@ -1,0 +1,4 @@
+﻿### 1. Validacion de salud del servicio
+GET {{Agent.Engine.Api_HostAddress}}/api/Health
+Accept: application/json
+Authorization: Bearer {{Agent.Engine.Api_TemporalToken}}
